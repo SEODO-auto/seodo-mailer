@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SEODO Mailer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">S</span> SEODO Mailer</div>
+    <nav id="tabs">
+      <button data-tab="overview" class="on">Tổng quan</button>
+      <button data-tab="report">Báo cáo ngày</button>
+      <button data-tab="campaigns">Chiến dịch</button>
+      <button data-tab="sent">Đã gửi</button>
+      <button data-tab="contacts">Danh bạ</button>
+      <button data-tab="replies">Phản hồi</button>
+      <button data-tab="placement">Kiểm tra rác</button>
+      <button data-tab="settings">Cài đặt &amp; API</button>
+    </nav>
+    <div id="sendState" class="pill"></div>
+  </header>
+  <main id="view"></main>
+  <div id="toast"></div>
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

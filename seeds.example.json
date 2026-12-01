@@ -1,0 +1,5 @@
+[
+  { "label": "Gmail cá nhân", "email": "seodo.seed1@gmail.com", "imap_host": "imap.gmail.com", "imap_port": 993, "pass": "mat-khau-ung-dung-16-ky-tu" },
+  { "label": "Yahoo", "email": "seodo.seed@yahoo.com", "imap_host": "imap.mail.yahoo.com", "imap_port": 993, "pass": "mat-khau-ung-dung" },
+  { "label": "Email doanh nghiệp (Microsoft 365)", "email": "test@congty-ban.vn", "imap_host": "outlook.office365.com", "imap_port": 993, "pass": "..." }
+]

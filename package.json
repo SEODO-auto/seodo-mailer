@@ -1,0 +1,20 @@
+{
+  "name": "seodo-mailer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Phần mềm email marketing nội bộ SEODO: gửi hàng loạt, nhận data từ AI Agent, báo phản hồi, đo vào rác và tương tác",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.4.0",
+    "express": "^4.22.3",
+    "imapflow": "^2.10.0",
+    "mailparser": "^3.14.1",
+    "nodemailer": "^10.3.1"
+  }
+}
