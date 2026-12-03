@@ -176,7 +176,7 @@ export async function tick() {
 }
 
 async function sendStep(job, from) {
-  // Chiến dịch có tên người gửi riêng (vd "Dương Hòa - SEODO") thì dùng tên đó, địa chỉ hộp thư giữ nguyên
+  // Chiến dịch có tên người gửi riêng (vd "Dương Hoà - SEODO") thì dùng tên đó, địa chỉ hộp thư giữ nguyên
   if (job.from_name?.trim()) from = { ...from, name: job.from_name.trim() };
   const steps = JSON.parse(job.steps);
   const step = steps[job.next_step];

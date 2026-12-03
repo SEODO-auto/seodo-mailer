@@ -66,7 +66,7 @@ export const config = {
     address: e.COMPANY_ADDRESS || '',
     tagline: e.TAGLINE || 'Search Growth Partner, since 2016',
     website: e.WEBSITE || 'seodo.vn',
-    hotline: e.HOTLINE || '0332.870.123',
+    hotline: e.HOTLINE || '0962.064.000',
     // Email hiện ở chân thư; mặc định là email gửi đi để khách trả lời đúng hộp thư phần mềm đang đọc
     email: e.FOOTER_EMAIL || fromEmail,
   },

@@ -10,9 +10,9 @@
 // {{xung}} / {{Xung}} tự khớp lời chào: chị, anh hoặc anh/chị.
 // design: giao diện email đầu; nút dẫn tới Hồ sơ năng lực SEODO; không khối thẻ, không số liệu.
 const SIGN = `Trân trọng,
-Phương Anh
+Dương Hoà
 Partnership Manager, SEODO
-SĐT: 0332.870.123
+SĐT: 0962.064.000
 seodo.vn`;
 
 const BRAND = '{{brand|{{company|bên mình}}}}';
@@ -26,7 +26,7 @@ const PAIN = `{{ai_finding|Em biết ${BRAND} là một thương hiệu lớn tr
 Mỗi câu hỏi mà ${BRAND} không được nhắc tới, hoặc chỉ đứng cuối danh sách, là một lượt khách đang được giới thiệu sang đơn vị khác ngay từ bước tìm hiểu.`;
 
 // Đoạn 2: người gửi giới thiệu, SEODO giúp có bức tranh + báo cáo + phương án
-const REPORT = `Em là Phương Anh, Partnership Manager của SEODO, agency chuyên về SEO và GEO, hoạt động từ 2016. SEODO có thể giúp ${BRAND} có bức tranh rõ ràng: một bản báo cáo về việc ${BRAND} đang được ChatGPT, Google AI nhắc tên thế nào ở các câu hỏi quan trọng trong ngành, đứng sau những thương hiệu nào, kèm đề xuất phương án cụ thể để được AI nhắc tới nhiều hơn.`;
+const REPORT = `Em là Dương Hoà, Partnership Manager của SEODO, agency chuyên về SEO và GEO, hoạt động từ 2016. SEODO có thể giúp ${BRAND} có bức tranh rõ ràng: một bản báo cáo về việc ${BRAND} đang được ChatGPT, Google AI nhắc tên thế nào ở các câu hỏi quan trọng trong ngành, đứng sau những thương hiệu nào, kèm đề xuất phương án cụ thể để được AI nhắc tới nhiều hơn.`;
 
 const FOLLOW_1 = {
   subject: '',
@@ -36,7 +36,7 @@ const FOLLOW_1 = {
 Em nhắn lại về bản báo cáo xem ${BRAND} đang được ChatGPT và Google AI nhắc tên ra sao. Nếu {{xung}} cần, chỉ cần trả lời "Có", em gửi ngay. Nếu chưa phù hợp, {{xung}} trả lời "Không", em sẽ không làm phiền thêm.
 
 Trân trọng,
-Phương Anh`,
+Dương Hoà`,
 };
 
 const FOLLOW_2 = {
@@ -47,7 +47,7 @@ const FOLLOW_2 = {
 Đây là email cuối em gửi về chủ đề này. Khi nào ${BRAND} cần xem lại mình đang được các nền tảng AI nhắc tới thế nào, {{xung}} cứ trả lời thư này, em gửi báo cáo ngay.
 
 Chúc {{xung}} và đội ngũ làm việc thuận lợi.
-Phương Anh`,
+Dương Hoà`,
 };
 
 // Không có dòng chữ to đầu email (CEO bỏ 04/11/2026): thư bắt đầu ngay bằng lời chào

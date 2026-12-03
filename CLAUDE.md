@@ -11,7 +11,7 @@ Bàn giao ngày 01/12/2026, từ phiên Claude Code trên máy của CEO. Đọc
 3. **Không gửi email thật tới khách** khi CEO chưa yêu cầu. Gửi thử thì gửi về hộp thư nội bộ.
 4. **Không chạy app trên máy local song song với máy chủ**: hai bản dùng chung hộp thư sẽ gửi trùng và đọc trùng thư trả lời.
 5. **Không in, không ghi mật khẩu, khóa API, token** vào chat, file hay git. Script trên máy chủ tự đọc `.env`.
-6. **Chiến dịch cũ giữ tên người gửi "Phương Anh - SEODO"** (tên chung của hộp thư). Chiến dịch dùng mẫu mới có tên riêng "Dương Hòa - SEODO" (cột `campaigns.from_name`). Không đổi tên chung để làm việc của một chiến dịch.
+6. **Chiến dịch cũ giữ tên người gửi "Phương Anh - SEODO"** (tên chung của hộp thư). Chiến dịch dùng mẫu mới có tên riêng "Dương Hoà - SEODO" (cột `campaigns.from_name`). Không đổi tên chung để làm việc của một chiến dịch.
 7. **Khách đã trả lời (người thật) thì không bao giờ nhận email nữa** ở mọi chiến dịch cũ và mới: hệ thống chuyển danh bạ sang trạng thái `replied` ("Đã phản hồi").
 8. **Nhập data mới: chỉ thêm email chưa có**, không ghi đè `brand`/tên đã có (từng ghi đè mất tên AI viết).
 9. **Văn phong email không được giống AI viết**: không gạch ngang chèn ý, không ký tự trang trí, không cụm sáo rỗng ("kỷ nguyên số", "chìa khoá"…), không bịa số liệu, không bịa "em đã kiểm tra quán anh/chị" khi chưa kiểm tra, không hứa "miễn phí" hay thời hạn khi CEO chưa chốt. Đoạn đầu nêu nỗi đau của khách.
@@ -66,16 +66,16 @@ LiteSpeed phục vụ thẳng file trong `public/`: trang chính đã gắn `?v=
 | 4, 5, 6 | Nhà hàng / Spa / Tour Phố cổ (mẫu cũ) | Xong, đủ 3 email | Phương Anh | 0 |
 | 7 | Lữ hành toàn quốc | Tạm dừng | Phương Anh | 12.122 |
 | 8 | Nhà hàng & Bar toàn quốc | **Đang chạy** | Phương Anh | 435 |
-| 9 | Nhà hàng Phố cổ · Map & OTA | Tạm dừng | Dương Hòa | 929 |
-| 10 | Spa Phố cổ · Map & OTA | Tạm dừng | Dương Hòa | 173 |
-| 11 | Tour Phố cổ · Map & OTA | Tạm dừng | Dương Hòa | 1.115 |
+| 9 | Nhà hàng Phố cổ · Map & OTA | Tạm dừng | Dương Hoà | 929 |
+| 10 | Spa Phố cổ · Map & OTA | Tạm dừng | Dương Hoà | 173 |
+| 11 | Tour Phố cổ · Map & OTA | Tạm dừng | Dương Hoà | 1.115 |
 
 CEO cho tạm dừng tất cả ngày 25/11, chỉ để #8 chạy. Danh bạ: 7.439 đang dùng, 24 đã phản hồi, 446 bounce, 417 không hợp lệ, 3 huỷ nhận.
 
 ## 6. Mẫu email và việc còn mở
 
-- `mau-email-nhac-lai.md`: email 2, 3 của các chiến dịch cũ (Phương Anh, 0332.870.123).
-- `mau-map-ota-naver.md`: bộ mới đã chốt (Dương Hòa, Partnership Manager, 0962.064.000). Thông điệp: doanh nghiệp đã có mặt trên Google Maps, Naver, TripAdvisor, OTA nhưng khách chưa tìm thấy và chưa đủ tin. Có phần Nhà hàng & Bar, Spa, Khách sạn (chưa có data), Tour.
+- `mau-email-nhac-lai.md`: email 2, 3 của các chiến dịch cũ (Dương Hoà, 0962.064.000).
+- `mau-map-ota-naver.md`: bộ mới đã chốt (Dương Hoà, Partnership Manager, 0962.064.000). Thông điệp: doanh nghiệp đã có mặt trên Google Maps, Naver, TripAdvisor, OTA nhưng khách chưa tìm thấy và chưa đủ tin. Có phần Nhà hàng & Bar, Spa, Khách sạn (chưa có data), Tour.
 - Việc còn mở:
   - Bounce cao (khoảng 10 đến 13%/ngày khi chạy #7). Nên lọc danh sách bằng dịch vụ xác minh email trước khi chạy lại #7. File cần lọc nằm ở `loc-email/` trên máy cũ (không đưa lên git vì có dữ liệu khách).
   - Một hộp thư gửi 500/ngày là rủi ro. Đề xuất thêm 2 hộp thư (CEO chưa chốt).

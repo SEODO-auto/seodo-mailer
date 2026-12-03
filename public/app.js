@@ -901,7 +901,7 @@ async function renderSettings() {
         <p class="small" style="margin-top:10px">Tạo mật khẩu ứng dụng (16 ký tự) tại myaccount.google.com/apppasswords, <b>đăng nhập đúng hộp thư cần thêm</b> khi tạo. Địa chỉ phụ (alias) không dùng được, phải là tài khoản riêng.</p>
         <div class="row">
           <div><label class="f">Email</label><input id="sdEmail" placeholder="phuonganh@seodo.vn" style="width:220px"></div>
-          <div><label class="f">Tên hiển thị</label><input id="sdName" placeholder="${esc(c.fromName || 'Phương Anh - SEODO')}" style="width:200px"></div>
+          <div><label class="f">Tên hiển thị</label><input id="sdName" placeholder="${esc(c.fromName || 'Dương Hoà - SEODO')}" style="width:200px"></div>
           <div><label class="f">Mật khẩu ứng dụng</label><input id="sdPass" type="password" autocomplete="new-password" placeholder="16 ký tự" style="width:170px"></div>
         </div>
         <div class="row">

@@ -1,6 +1,6 @@
 # Mẫu email: Google Maps, Naver, TripAdvisor, OTA
 
-Dùng cho các tệp đã chạy: Nhà hàng & Bar, Spa, Khách sạn. Người viết: **Dương Hòa, Partnership Manager, SEODO, 0962.064.000**.
+Dùng cho các tệp đã chạy: Nhà hàng & Bar, Spa, Khách sạn. Người viết: **Dương Hoà, Partnership Manager, SEODO, 0962.064.000**.
 
 Thông điệp: hầu hết doanh nghiệp đã có mặt trên Google Maps, Naver, TripAdvisor và các kênh OTA. Vấn đề không nằm ở chỗ có mặt hay chưa. Vấn đề là có mặt nhưng khách không tìm thấy, vì quán nằm dưới danh sách. Hoặc khách có thấy nhưng chưa đủ tin để chọn, vì ít đánh giá, đánh giá cũ, không có review bằng tiếng của họ. SEODO giúp hai việc trên từng kênh: được tìm thấy và được tin chọn.
 
@@ -24,7 +24,7 @@ Biến dùng trong mẫu:
 
 Chào anh/chị chủ {{brand|{{company|quán}}}},
 
-Em là Dương Hòa, Partnership Manager của SEODO, công ty Marketing với thế mạnh là Local Marketing.
+Em là Dương Hoà, Partnership Manager của SEODO, công ty Marketing với thế mạnh là Local Marketing.
 
 Đến nay hầu hết nhà hàng đón khách nước ngoài đều đã có hồ sơ trên Google Maps, TripAdvisor, và nhiều quán đã có cả trên Naver. Nhưng có mặt chưa có nghĩa là có khách. Khi du khách tìm quán ăn trên các kênh này, họ chỉ xem vài quán đầu danh sách, rồi chọn quán có nhiều đánh giá mới, ảnh món đẹp, review bằng chính tiếng của họ. Quán nằm sâu trong danh sách, ít review, đánh giá cũ không ai trả lời thì gần như không được bấm vào.
 
@@ -38,7 +38,7 @@ SEODO tập trung vào hai việc trên từng kênh, để quán được tìm 
 Nếu anh/chị quan tâm, chỉ cần trả lời email này hoặc nhắn Zalo cho em qua số 0962.064.000. Em sẽ gửi anh/chị bản kiểm tra {{brand|{{company|quán}}}} đang đứng ở đâu trên Google Maps, Naver và TripAdvisor, so với các quán quanh mình, kèm những việc nên làm trước.
 
 Trân trọng,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 2
 Chào anh/chị chủ {{brand|{{company|quán}}}},
@@ -57,7 +57,7 @@ Bản kiểm tra em gửi anh/chị sẽ có:
 Anh/chị chỉ cần trả lời “Gửi bản kiểm tra”, em sẽ làm và gửi lại cho anh/chị.
 
 Trân trọng,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 3
 Chào anh/chị,
@@ -69,7 +69,7 @@ Có mặt trên các kênh mà khách không tìm thấy, hoặc thấy mà chư
 Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0962.064.000, em sẽ gửi bản kiểm tra quán trên Google Maps, Naver và TripAdvisor.
 
 Chúc quán mình luôn đông khách,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ---
 
@@ -80,7 +80,7 @@ Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 Chào anh/chị chủ {{brand|{{company|spa}}}},
 
-Em là Dương Hòa, Partnership Manager của SEODO, công ty Marketing với thế mạnh là Local Marketing.
+Em là Dương Hoà, Partnership Manager của SEODO, công ty Marketing với thế mạnh là Local Marketing.
 
 Đến nay hầu hết spa đón khách nước ngoài đều đã có hồ sơ trên Google Maps, TripAdvisor, Naver hay các trang đặt dịch vụ như Klook. Nhưng có mặt chưa có nghĩa là có khách. Du khách chỉ xem vài spa đầu danh sách, rồi đặt lịch ở nơi có nhiều đánh giá mới về tay nghề, độ sạch, giá rõ ràng, có review bằng chính tiếng của họ. Spa nằm sâu trong danh sách, ít review, đánh giá cũ không ai trả lời thì gần như không được bấm vào.
 
@@ -94,7 +94,7 @@ SEODO tập trung vào hai việc trên từng kênh, để spa được tìm th
 Nếu anh/chị quan tâm, chỉ cần trả lời email này hoặc nhắn Zalo cho em qua số 0962.064.000. Em sẽ gửi anh/chị bản kiểm tra {{brand|{{company|spa}}}} đang đứng ở đâu trên Google Maps, Naver và TripAdvisor, so với các spa quanh mình, kèm những việc nên làm trước.
 
 Trân trọng,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 2
 Chào anh/chị chủ {{brand|{{company|spa}}}},
@@ -111,7 +111,7 @@ Bản kiểm tra em gửi anh/chị sẽ có:
 Anh/chị chỉ cần trả lời “Gửi bản kiểm tra”, em sẽ làm và gửi lại cho anh/chị.
 
 Trân trọng,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 3
 Chào anh/chị,
@@ -123,7 +123,7 @@ Có mặt trên các kênh mà khách không tìm thấy, hoặc thấy mà chư
 Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0962.064.000, em sẽ gửi bản kiểm tra spa trên Google Maps, Naver và TripAdvisor.
 
 Chúc spa mình luôn kín lịch,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ---
 
@@ -134,7 +134,7 @@ Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 Chào anh/chị bên {{brand|{{company|khách sạn}}}},
 
-Em là Dương Hòa, Partnership Manager của SEODO, công ty Marketing với thế mạnh là Local Marketing.
+Em là Dương Hoà, Partnership Manager của SEODO, công ty Marketing với thế mạnh là Local Marketing.
 
 Đến nay khách sạn nào đón khách quốc tế cũng đã có mặt trên Booking, Agoda, Google Maps, TripAdvisor, nhiều nơi có cả trên Naver. Nhưng có mặt chưa có nghĩa là có khách. Cùng một khu vực có hàng trăm khách sạn. Khách chỉ xem vài kết quả đầu, rồi chọn nơi có điểm đánh giá cao, nhiều đánh giá mới và review bằng chính tiếng của họ. Khách sạn nằm sâu trong danh sách thì phải giảm giá hoặc trả thêm hoa hồng cho sàn mới có phòng bán.
 
@@ -148,7 +148,7 @@ SEODO tập trung vào hai việc trên từng kênh, để khách sạn đượ
 Nếu anh/chị quan tâm, chỉ cần trả lời email này hoặc nhắn Zalo cho em qua số 0962.064.000. Em sẽ gửi anh/chị bản kiểm tra {{brand|{{company|khách sạn}}}} đang đứng ở đâu trên Google Maps, Naver, TripAdvisor, so với các khách sạn cùng khu vực, kèm những việc nên làm trước.
 
 Trân trọng,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 2
 Chào anh/chị bên {{brand|{{company|khách sạn}}}},
@@ -165,7 +165,7 @@ Bản kiểm tra em gửi anh/chị sẽ có:
 Anh/chị chỉ cần trả lời “Gửi bản kiểm tra”, em sẽ làm và gửi lại cho anh/chị.
 
 Trân trọng,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 3
 Chào anh/chị,
@@ -177,7 +177,7 @@ Mỗi khách tự tìm thấy {{brand|{{company|khách sạn}}}} trên Google Ma
 Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0962.064.000, em sẽ gửi bản kiểm tra khách sạn trên Google Maps, Naver và TripAdvisor.
 
 Chúc khách sạn mình mùa này kín phòng,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ---
 
@@ -188,7 +188,7 @@ Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 Chào anh/chị bên {{brand|{{company|bên mình}}}},
 
-Em là Dương Hòa, Partnership Manager của SEODO, công ty Marketing với thế mạnh là Local Marketing.
+Em là Dương Hoà, Partnership Manager của SEODO, công ty Marketing với thế mạnh là Local Marketing.
 
 Đến nay hầu hết đơn vị tour, lớp nấu ăn đón khách nước ngoài đều đã có mặt trên TripAdvisor, Google Maps, các trang đặt tour như Klook, GetYourGuide, nhiều nơi có cả trên Naver. Nhưng có mặt chưa có nghĩa là có khách. Cùng một loại tour có hàng chục đơn vị. Du khách chỉ xem vài kết quả đầu, rồi đặt ở nơi có nhiều đánh giá mới, ảnh thật, review bằng chính tiếng của họ. Đơn vị nằm sâu trong danh sách thì phải giảm giá hoặc trả hoa hồng cao hơn cho sàn mới có khách.
 
@@ -202,7 +202,7 @@ SEODO tập trung vào hai việc trên từng kênh, để tour được tìm t
 Nếu anh/chị quan tâm, chỉ cần trả lời email này hoặc nhắn Zalo cho em qua số 0962.064.000. Em sẽ gửi anh/chị bản kiểm tra {{brand|{{company|bên mình}}}} đang đứng ở đâu trên Google Maps, Naver, TripAdvisor, so với các đơn vị cùng loại tour, kèm những việc nên làm trước.
 
 Trân trọng,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 2
 Chào anh/chị bên {{brand|{{company|bên mình}}}},
@@ -219,7 +219,7 @@ Bản kiểm tra em gửi anh/chị sẽ có:
 Anh/chị chỉ cần trả lời “Gửi bản kiểm tra”, em sẽ làm và gửi lại cho anh/chị.
 
 Trân trọng,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 3
 Chào anh/chị,
@@ -231,4 +231,4 @@ Mỗi du khách tự tìm thấy {{brand|{{company|bên mình}}}} trên Google M
 Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0962.064.000, em sẽ gửi bản kiểm tra bên mình trên Google Maps, Naver và TripAdvisor.
 
 Chúc bên mình mùa này kín tour,
-Dương Hòa | Partnership Manager | SEODO | seodo.vn | 0962.064.000
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000

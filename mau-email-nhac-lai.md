@@ -33,7 +33,7 @@ Báo cáo em gửi anh/chị sẽ có:
 Anh/chị chỉ cần trả lời “Gửi báo cáo”, em sẽ làm và gửi lại cho anh/chị.
 
 Trân trọng,
-Phương Anh | Partnership Manager | SEODO | seodo.vn | 0332.870.123
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 3
 Chào anh/chị,
@@ -42,10 +42,10 @@ Chào anh/chị,
 
 Mỗi tuần hồ sơ chưa được làm kỹ là thêm một tuần du khách đi ngang {{brand|{{company|quán}}}} nhưng lại chọn quán khác ở kết quả đầu.
 
-Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0332.870.123, em sẽ gửi báo cáo thực trạng của quán trên Google Maps và ChatGPT.
+Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0962.064.000, em sẽ gửi báo cáo thực trạng của quán trên Google Maps và ChatGPT.
 
 Chúc quán mình luôn đông khách,
-Phương Anh | Partnership Manager | SEODO | seodo.vn | 0332.870.123
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ---
 
@@ -68,7 +68,7 @@ Báo cáo em gửi anh/chị sẽ có:
 Anh/chị chỉ cần trả lời “Gửi báo cáo”, em sẽ làm và gửi lại cho anh/chị.
 
 Trân trọng,
-Phương Anh | Partnership Manager | SEODO | seodo.vn | 0332.870.123
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 3
 Chào anh/chị,
@@ -77,10 +77,10 @@ Chào anh/chị,
 
 Mỗi tối có những du khách ở ngay gần {{brand|{{company|spa}}}} tìm chỗ massage, và họ đặt lịch ở spa hiện ra trước.
 
-Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0332.870.123, em sẽ gửi báo cáo thực trạng của spa trên Google Maps và ChatGPT.
+Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0962.064.000, em sẽ gửi báo cáo thực trạng của spa trên Google Maps và ChatGPT.
 
 Chúc spa mình luôn kín lịch,
-Phương Anh | Partnership Manager | SEODO | seodo.vn | 0332.870.123
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ---
 
@@ -103,7 +103,7 @@ Báo cáo em gửi anh/chị sẽ có:
 Anh/chị chỉ cần trả lời “Gửi báo cáo”, em sẽ làm và gửi lại cho anh/chị.
 
 Trân trọng,
-Phương Anh | Partnership Manager | SEODO | seodo.vn | 0332.870.123
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 3
 Chào anh/chị,
@@ -112,10 +112,10 @@ Chào anh/chị,
 
 Mỗi lượt khách tìm thấy {{brand|{{company|bên mình}}}} trực tiếp trên Google là một lượt đặt không phải chia hoa hồng cho sàn.
 
-Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0332.870.123, em sẽ gửi báo cáo thực trạng của bên mình trên Google và ChatGPT.
+Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0962.064.000, em sẽ gửi báo cáo thực trạng của bên mình trên Google và ChatGPT.
 
 Chúc bên mình mùa này kín tour,
-Phương Anh | Partnership Manager | SEODO | seodo.vn | 0332.870.123
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ---
 
@@ -138,7 +138,7 @@ Báo cáo em gửi anh/chị sẽ có:
 Anh/chị chỉ cần trả lời “Gửi báo cáo”, em sẽ làm và gửi lại cho anh/chị.
 
 Trân trọng,
-Phương Anh | Partnership Manager | SEODO | seodo.vn | 0332.870.123
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
 
 ### Email 3
 Chào anh/chị,
@@ -147,7 +147,7 @@ Chào anh/chị,
 
 Mỗi khách tự tìm thấy {{brand|{{company|bên mình}}}} trên Google là một khách không phải trả tiền quảng cáo hay chia hoa hồng cho đại lý.
 
-Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0332.870.123, em sẽ gửi báo cáo thực trạng của bên mình trên Google và ChatGPT.
+Nếu bây giờ chưa phải lúc, anh/chị cứ lưu email này lại. Khi cần, chỉ cần trả lời một chữ “Có” hoặc nhắn Zalo cho em qua số 0962.064.000, em sẽ gửi báo cáo thực trạng của bên mình trên Google và ChatGPT.
 
 Chúc công ty mình mùa này đông khách,
-Phương Anh | Partnership Manager | SEODO | seodo.vn | 0332.870.123
+Dương Hoà | Partnership Manager | SEODO | seodo.vn | 0962.064.000
