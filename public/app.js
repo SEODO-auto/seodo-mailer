@@ -223,7 +223,7 @@ async function renderCampaigns() {
       </p>
       <p class="small" style="margin:6px 0 0">Người nhận: ${fmt(c.counts.total)} · đang trong chuỗi ${fmt(c.counts.active)} · đã xong ${fmt(c.counts.finished)} ·
         <b>đã trả lời ${fmt(c.counts.replied)}</b> · dừng (bounce/huỷ/lỗi) ${fmt(c.counts.stopped)}</p>
-      <p class="small" style="margin:6px 0 0">Người gửi: <b>${esc(c.from_name || 'tên chung của hộp thư')}</b></p>
+      <p class="small" style="margin:6px 0 0">Người gửi: <b>${esc(c.from_name || 'tên chung của hộp thư')}</b> · Hộp thư: <b>${esc(c.sender_email || 'chia đều các hộp thư')}</b></p>
       <p class="small" style="margin:6px 0 0">Lịch gửi: <b>${esc(scheduleText(c.schedule))}</b>${c.remaining ? ` <span class="muted">· ${esc(estimateFinish(c.schedule, c.remaining, lim))}</span>` : ''}</p>
       <div class="row" style="margin-top:6px">${aiInfo(c)}</div>
       <div class="row" style="margin-top:6px">${checkInfo(c)}</div>
@@ -392,6 +392,9 @@ function editCampaign(c, tplKey) {
       <p class="small muted" style="margin:8px 0 0">Giờ Việt Nam. Email nhắc lại cũng chỉ gửi trong lịch này. Ngoài ra luôn tôn trọng giới hạn chung của hộp thư gửi (tab Cài đặt). Để 0 ở "email/ngày" là chỉ theo giới hạn hộp thư. "Tăng dần theo tuần": tuần 1 gửi số đầu, tuần 2 số thứ hai…, hết danh sách giữ số cuối; có điền thì thay cho ô email/ngày.</p>
       <p class="small" id="scEst" style="margin:6px 0 0"></p>
     </div>
+    <label class="f">Hộp thư gửi</label>
+    <select id="cSender"><option value="">Chia đều cho các hộp thư đang bật</option></select>
+    <p class="small muted" style="margin:4px 0 0">Chọn một hộp thì chiến dịch này chỉ gửi từ hộp đó, theo giới hạn ngày và giờ của hộp.</p>
     <div class="row" style="margin-top:8px"><span class="sp"></span>
       <label class="small"><input type="checkbox" id="tOpen" ${c?.track_opens === 0 ? '' : 'checked'}> Đo lượt mở</label>
       <label class="small"><input type="checkbox" id="tClick" ${c?.track_clicks === 0 ? '' : 'checked'}> Đo click</label></div>
@@ -444,6 +447,11 @@ function editCampaign(c, tplKey) {
   fillDesign(c ? c.design : T0.design);
   // Lịch gửi
   const s0 = c?.schedule || DEFAULT_SCHEDULE();
+  api('/settings/senders').then((list) => {
+    const sel = $('#cSender', m); if (!sel) return;
+    list.filter((s) => s.active).forEach((s) => sel.append(new Option(`${s.name || ''} · ${s.email}`, s.email)));
+    sel.value = c?.sender_email || '';
+  }).catch(() => {});
   $('#scDate', m).value = s0.start_date || today(); $('#scStart', m).value = s0.start; $('#scEnd', m).value = s0.end; $('#scDaily', m).value = s0.daily; $('#scRamp', m).value = (s0.ramp || []).join(', ');
   m.querySelectorAll('.scDay').forEach((x) => (x.checked = s0.days.includes(Number(x.value))));
   const collectSchedule = () => ({
@@ -502,7 +510,7 @@ function editCampaign(c, tplKey) {
     });
   });
   $('#save', m).onclick = run(async () => {
-    const body = { name: $('#cName', m).value, steps: collect(), ai_brief: $('#brief', m).value, design: collectDesign(), schedule: collectSchedule(), track_opens: $('#tOpen', m).checked, track_clicks: $('#tClick', m).checked };
+    const body = { name: $('#cName', m).value, steps: collect(), ai_brief: $('#brief', m).value, design: collectDesign(), schedule: collectSchedule(), track_opens: $('#tOpen', m).checked, track_clicks: $('#tClick', m).checked, sender_email: $('#cSender', m).value };
     if (c) await api(`/campaigns/${c.id}`, { method: 'PUT', body });
     else await api('/campaigns', { body });
     m.remove();

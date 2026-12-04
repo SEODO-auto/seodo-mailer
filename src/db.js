@@ -159,6 +159,7 @@ addColumns('ai_checks', { rank: 'INTEGER', total: 'INTEGER' }); // vị trí c�
 addColumns('messages', { html: 'TEXT', text: 'TEXT', sender: 'TEXT' }); // sender: hộp thư đã gửi (trống = hộp thư chính)
 addColumns('enrollments', { sender: 'TEXT' }); // hộp thư gửi email đầu; email nhắc lại đi từ đúng hộp này // nội dung đúng như đã gửi, để xem lại ở tab Đã gửi
 addColumns('campaigns', {
+  sender_email: 'TEXT',   // hộp thư gửi riêng của chiến dịch (trống = chia đều cho các hộp thư đang bật)
   from_name: 'TEXT',      // tên người gửi riêng của chiến dịch (trống = tên chung của hộp thư)
   ai_brief: 'TEXT',
   design: 'TEXT',

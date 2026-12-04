@@ -116,8 +116,11 @@ export async function tick() {
     if (!ready.length) return;
 
     // Chỉ chọn chiến dịch đang trong lịch gửi và chưa chạm số email/ngày của chính nó
-    const openCampaigns = q.all(`SELECT id, schedule FROM campaigns WHERE status='running'`)
+    const readyEmails = new Set(ready.map((s) => s.email));
+    const openCampaigns = q.all(`SELECT id, schedule, sender_email FROM campaigns WHERE status='running'`)
       .filter((c) => {
+        // Chiến dịch chọn hộp thư riêng thì chỉ gửi khi hộp đó còn lượt
+        if (c.sender_email && !readyEmails.has(c.sender_email.toLowerCase())) return false;
         const sch = scheduleOf(c.schedule);
         const daily = dailyFor(sch);
         // Rải đều trong ngày: chưa tới lượt kế tiếp của chiến dịch thì chờ
@@ -128,7 +131,7 @@ export async function tick() {
     // Chia lượt xen kẽ: email nhắc lại (email 2, 3) vẫn đi trước; còn email đầu thì chiến dịch nào hôm nay
     // gửi ít nhất được lượt trước, để một chiến dịch có hàng đợi dài không chiếm hết lượt gửi của các chiến dịch khác
     const pick = (ids, stepCond) => q.get(
-      `SELECT e.*, c.name AS campaign_name, c.from_name, c.steps, c.track_opens, c.track_clicks, c.ai_brief, c.design FROM enrollments e
+      `SELECT e.*, c.name AS campaign_name, c.from_name, c.sender_email, c.steps, c.track_opens, c.track_clicks, c.ai_brief, c.design FROM enrollments e
        JOIN campaigns c ON c.id=e.campaign_id JOIN contacts ct ON ct.id=e.contact_id
        WHERE e.status='active' AND c.status='running' AND ct.status='active' AND e.next_at<=? AND ${stepCond}
          AND c.id IN (${ids.map(() => '?').join(',')})
@@ -145,10 +148,13 @@ export async function tick() {
     // email đầu chia cho hộp còn nhiều chỗ nhất trong ngày
     let from;
     if (job.next_step > 0) {
-      const want = (job.sender || config.from.email).toLowerCase();
+      const want = (job.sender || job.sender_email || config.from.email).toLowerCase();
       from = ready.find((s) => s.email === want);
       if (!from && findSender(want)) return; // hộp đó hôm nay hết lượt, chờ
       from = from || ready[0];
+    } else if (job.sender_email) {
+      from = ready.find((s) => s.email === job.sender_email.toLowerCase());
+      if (!from) return;
     } else {
       from = ready.sort((a, b) => a.used / a.cap - b.used / b.cap)[0];
     }

@@ -9,7 +9,7 @@ import { q, now, tx, kv } from './db.js';
 import { buildMessage, sendRaw, newToken, messageIdFor, signUrl, verifySmtp } from './mailer.js';
 import { ingestContacts, enroll, setContactStatus, parseCsv } from './contacts.js';
 import { startWorker, sendStatus, getLimits, scheduleOf } from './worker.js';
-import { listSenders, senderDaily, sentBy, pausedUntil } from './senders.js';
+import { listSenders, findSender, senderDaily, sentBy, pausedUntil } from './senders.js';
 import { startInboxPoller, pollInbox, inboxState, sharedInboxState } from './inbox.js';
 import { runPlacementTest, checkPlacement, placementReport, publicSeeds, domainHealth } from './placement.js';
 import { overview, dailyReport } from './stats.js';
@@ -407,6 +407,14 @@ const validSchedule = (s) => {
   return JSON.stringify({ start_date: s.start_date || '', days, start: s.start, end: s.end, daily, ramp });
 };
 
+// Hộp thư gửi riêng của chiến dịch: rỗng hoặc phải là hộp đang bật
+function validSender(v) {
+  const e = String(v || '').trim().toLowerCase();
+  if (!e) return null;
+  if (!findSender(e)) throw new Error('Hộp thư này không có hoặc đang tắt');
+  return e;
+}
+
 A.get('/campaigns', wrap((req, res) => {
   res.json(q.all(`SELECT * FROM campaigns ORDER BY id DESC`).map((c) => ({
     ...c,
@@ -429,19 +437,21 @@ A.get('/campaigns', wrap((req, res) => {
   })));
 }));
 A.post('/campaigns', wrap((req, res) => {
-  const { name, steps, track_opens = true, track_clicks = true, ai_brief = '', design = null, schedule = null, from_name = null } = req.body;
+  const { name, steps, track_opens = true, track_clicks = true, ai_brief = '', design = null, schedule = null, from_name = null, sender_email = null } = req.body;
   if (!name?.trim()) throw new Error('Đặt tên chiến dịch');
-  const info = q.run(`INSERT INTO campaigns(name,steps,track_opens,track_clicks,ai_brief,design,schedule,from_name,created_at) VALUES(?,?,?,?,?,?,?,?,?)`,
-    name.trim(), validSteps(steps), !!track_opens, !!track_clicks, ai_brief.trim(), design ? JSON.stringify(design) : null, validSchedule(schedule), from_name?.trim() || null, now());
+  const info = q.run(`INSERT INTO campaigns(name,steps,track_opens,track_clicks,ai_brief,design,schedule,from_name,sender_email,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)`,
+    name.trim(), validSteps(steps), !!track_opens, !!track_clicks, ai_brief.trim(), design ? JSON.stringify(design) : null, validSchedule(schedule), from_name?.trim() || null, validSender(sender_email), now());
   res.json({ id: Number(info.lastInsertRowid) });
 }));
 A.put('/campaigns/:id', wrap((req, res) => {
-  const { name, steps, track_opens = true, track_clicks = true, ai_brief = '', design = null, schedule = null, from_name } = req.body;
+  const { name, steps, track_opens = true, track_clicks = true, ai_brief = '', design = null, schedule = null, from_name, sender_email } = req.body;
   if (!name?.trim()) throw new Error('Đặt tên chiến dịch');
   q.run(`UPDATE campaigns SET name=?, steps=?, track_opens=?, track_clicks=?, ai_brief=?, design=?, schedule=? WHERE id=?`,
     name.trim(), validSteps(steps), !!track_opens, !!track_clicks, ai_brief.trim(), design ? JSON.stringify(design) : null, validSchedule(schedule), Number(req.params.id));
   // Tên người gửi riêng: chỉ đổi khi có gửi trường này (chuỗi rỗng = về tên chung của hộp thư)
   if (from_name !== undefined) q.run(`UPDATE campaigns SET from_name=? WHERE id=?`, String(from_name || '').trim() || null, Number(req.params.id));
+  // Hộp thư gửi riêng: chỉ đổi khi có gửi trường này (rỗng = chia đều cho các hộp thư)
+  if (sender_email !== undefined) q.run(`UPDATE campaigns SET sender_email=? WHERE id=?`, validSender(sender_email), Number(req.params.id));
   res.json({ ok: true });
 }));
 A.post('/campaigns/:id/check', wrap((req, res) => {
