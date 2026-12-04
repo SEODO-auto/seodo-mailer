@@ -273,6 +273,14 @@ function modal(html) {
   return m;
 }
 
+// Cách người nhận thấy email trong danh sách hộp thư: người gửi, tiêu đề, Preview Text
+function inboxRow(p, fromName) {
+  const pv = p.preview ? `<span style="color:#8A90A0"> - ${esc(p.preview)}</span>` : '<span style="color:#B3452F"> - (chưa đặt Preview Text, hộp thư sẽ lấy chữ đầu thư)</span>';
+  return `<div class="small muted" style="margin-top:6px">Xem trước trong hộp thư:</div>
+    <div style="border:1px solid #E4E6EC;border-radius:8px;padding:8px 12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:640px">
+      <b>${esc(fromName || 'Tên người gửi')}</b> &nbsp; <b>${esc(p.subject)}</b>${pv}</div>`;
+}
+
 function stepHtml(s, i) {
   return `<div class="step" data-i="${i}">
     <div class="row"><b>Email ${i + 1}</b>${i ? `<span class="small muted">gửi sau</span><input type="number" min="1" class="delay" value="${s.delay_days || 3}" style="width:70px"><span class="small muted">ngày nếu chưa trả lời</span>` : ''}
@@ -281,6 +289,8 @@ function stepHtml(s, i) {
       ? 'Tiêu đề thư (để trống: gửi dạng trả lời "Re: ...", Gmail gộp chung một cuộc hội thoại với email trước)'
       : '<span class="lt">A</span> Tiêu đề thư: dòng người nhận thấy trong danh sách hộp thư, trước khi mở thư'}</label>
     <input class="full subj" value="${esc(s.subject || '')}">
+    <label class="f">Preview Text: dòng chữ xám hiện cạnh tiêu đề trong hộp thư (nên 40 đến 90 ký tự, có thể dùng biến như {{brand}}; để trống thì hộp thư tự lấy chữ đầu thư)</label>
+    <input class="full prevtxt" maxlength="200" value="${esc(s.preview || '')}" placeholder="vd: Khách quốc tế đang tìm {{brand|quán}} ở đâu trước khi đặt chỗ">
     <label class="f">${i ? 'Nội dung thư (thư tay ngắn)' : '<span class="lt">C</span> Nội dung thư: lời chào, đoạn mở đầu, lời đề nghị, chữ ký'}</label>
     <textarea class="body">${esc(s.body || '')}</textarea>
   </div>`;
@@ -473,7 +483,7 @@ function editCampaign(c, tplKey) {
   if (!c && T0 !== BLANK) $('#cName', m).value = T0.label;
   $('#lay', m).onchange = showByLayout;
   const collect = () => [...m.querySelectorAll('.step[data-i]')].map((el) => ({
-    subject: $('.subj', el).value, body: $('.body', el).value, delay_days: Number($('.delay', el)?.value || 0),
+    subject: $('.subj', el).value, preview: $('.prevtxt', el).value, body: $('.body', el).value, delay_days: Number($('.delay', el)?.value || 0),
   }));
   $('#addStep', m).onclick = () => {
     $('#steps', m).insertAdjacentHTML('beforeend', stepHtml({ subject: '', body: 'Chào {{name|anh/chị}},\n\nEm nhắn lại email trước, không biết anh/chị đã kịp xem chưa ạ?\n\n...', delay_days: 3 }, m.querySelectorAll('.step[data-i]').length));
@@ -484,7 +494,7 @@ function editCampaign(c, tplKey) {
     $('#prevBox', m).innerHTML = '<p class="small muted">Đang dựng email…</p>';
     const s = collect()[0];
     const p = await api('/preview', { body: { ...s, campaign_id: c?.id, design: collectDesign() } });
-    $('#prevBox', m).innerHTML = `<div class="card" style="margin-top:12px"><div class="small muted">Dữ liệu của: ${esc(p.contact)}</div><b>${esc(p.subject)}</b></div>`;
+    $('#prevBox', m).innerHTML = `<div class="card" style="margin-top:12px"><div class="small muted">Dữ liệu của: ${esc(p.contact)}</div>${inboxRow(p, c?.from_name)}</div>`;
     $('#prevBox', m).append(emailFrame(p.html));
   });
   // Dựng tất cả các kiểu với nội dung đang soạn để chọn
@@ -566,7 +576,7 @@ function testModal(c) {
     try {
       const r = await api(`/campaigns/${c.id}/test`, { body: { to: $('#tTo', m).value, step: $('#tStep', m).value } });
       toast(r.dryRun ? 'DRY RUN: chưa gửi thật, xem nội dung bên dưới' : 'Đã gửi thử');
-      $('#tRes', m).innerHTML = `<div class="card" style="margin-top:12px"><div class="small muted">Dữ liệu của: ${esc(r.contact)}</div><b>${esc(r.subject)}</b></div>`;
+      $('#tRes', m).innerHTML = `<div class="card" style="margin-top:12px"><div class="small muted">Dữ liệu của: ${esc(r.contact)}</div>${inboxRow(r, c?.from_name)}</div>`;
       $('#tRes', m).append(emailFrame(r.html));
     } finally { $('#ok', m).disabled = false; }
   });

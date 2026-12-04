@@ -50,6 +50,7 @@ LiteSpeed phục vụ thẳng file trong `public/`: trang chính đã gắn `?v=
 ## 4. Cơ chế đang chạy
 
 - **Hộp thư gửi riêng cho chiến dịch** (cột `campaigns.sender_email`, một hoặc nhiều email cách nhau dấu phẩy, tick ở form chiến dịch; trống = chia đều cho các hộp đang bật). Chọn hộp thì email 1 chia cho hộp còn nhiều chỗ nhất trong số đã chọn, email nhắc đi từ đúng hộp đã gửi email 1; các hộp đã chọn đều hết lượt thì chiến dịch chờ. Bản một hộp đã deploy (V40); bản nhiều hộp mới code, chưa deploy (V43).
+- **Preview Text** (trường `preview` trong từng bước của `campaigns.steps`, nhập ở form chiến dịch dưới ô tiêu đề, có dùng được biến): dòng chữ xám cạnh tiêu đề trong hộp thư. Đặt thì thay dòng tự lấy từ đoạn mở đầu AI; để trống thì giữ như cũ. Form xem trước và gửi thử hiện dòng "người gửi, tiêu đề, Preview Text". Mới code xong, chưa deploy (V45).
 
 - **Chuỗi 3 email**: email 1 (có khung thiết kế) → email 2 sau 3 ngày → email 3 sau 3 ngày. Email 2, 3 để trống tiêu đề nên thành "Re: <tiêu đề email 1>", trả lời trong cùng chuỗi, dạng thư tay. Gửi cho cả khách đã mở và chưa mở. Dừng khi khách trả lời, bounce, huỷ nhận.
 - **Thứ tự gửi**: email nhắc (bước 2, 3) luôn trước. Email 1 chia lượt xen kẽ: chiến dịch nào hôm đó gửi ít nhất được lượt trước.

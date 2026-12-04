@@ -391,7 +391,7 @@ const validSteps = (steps) => {
     const blank = `${s.subject} ${s.body}`.match(/\[[^\]\n]{2,60}\]/);
     if (blank) throw new Error(`Email ${i + 1} còn chỗ trống chưa điền: ${blank[0]}`);
   });
-  return JSON.stringify(steps.map((s, i) => ({ subject: s.subject || '', body: s.body, delay_days: i ? Math.max(1, Number(s.delay_days) || 3) : 0 })));
+  return JSON.stringify(steps.map((s, i) => ({ subject: s.subject || '', ...(String(s.preview || '').trim() ? { preview: String(s.preview).trim().slice(0, 200) } : {}), body: s.body, delay_days: i ? Math.max(1, Number(s.delay_days) || 3) : 0 })));
 };
 // Lịch gửi của chiến dịch: kiểm tra hợp lệ trước khi lưu
 const validSchedule = (s) => {
@@ -523,7 +523,7 @@ A.post('/campaigns/:id/test', wrap(async (req, res) => {
   const token = newToken();
   const contact = await sampleContact(c, req.body.contact_id);
   const design = i === 0 && c.design ? JSON.parse(c.design) : null;
-  const msg = buildMessage({ subject: steps[i].subject || `Re: ${steps[0].subject}`, body: steps[i].body, contact, token, trackOpens: !!c.track_opens, trackClicks: !!c.track_clicks, design, utm: { campaign: c.name, content: `email-${i + 1}` } });
+  const msg = buildMessage({ subject: steps[i].subject || `Re: ${steps[0].subject}`, preview: steps[i].preview, body: steps[i].body, contact, token, trackOpens: !!c.track_opens, trackClicks: !!c.track_clicks, design, utm: { campaign: c.name, content: `email-${i + 1}` } });
   const info = await sendRaw({ to, ...msg, token, from: c.from_name?.trim() ? { email: config.from.email, name: c.from_name.trim(), user: config.smtp.user, pass: config.smtp.pass } : null });
   q.run(`INSERT INTO messages(token,kind,campaign_id,step,to_email,subject,message_id,status,sent_at,html,text) VALUES(?,?,?,?,?,?,?,'sent',?,?,?)`, token, 'test', c.id, i, to, msg.subject, messageIdFor(token), now(), msg.html || null, msg.text || null);
   res.json({ ok: true, dryRun: config.dryRun, preview: config.dryRun ? JSON.parse(info.message) : undefined, subject: msg.subject, html: msg.html, contact: contact.email });
@@ -544,13 +544,13 @@ async function sampleContact(campaign, contactId) {
   return c;
 }
 A.post('/preview', wrap(async (req, res) => {
-  const { subject, body, campaign_id, design = null, sample = null } = req.body;
+  const { subject, body, preview = '', campaign_id, design = null, sample = null } = req.body;
   const campaign = campaign_id ? q.get(`SELECT * FROM campaigns WHERE id=?`, Number(campaign_id)) : null;
   // sample: dữ liệu minh hoạ của mẫu (màn hình chọn mẫu), chỉ nhận các trường nội dung
   const contact = sample
     ? { email: 'mau@vidu.vn', ...Object.fromEntries(FIELDS.filter((f) => typeof sample[f] === 'string').map((f) => [f, sample[f]])) }
     : campaign ? await sampleContact(campaign) : SAMPLE;
-  res.json({ ...buildMessage({ subject, body, contact, token: 'PREVIEW00000', design }), contact: contact.email });
+  res.json({ ...buildMessage({ subject, preview, body, contact, token: 'PREVIEW00000', design }), contact: contact.email });
 }));
 
 // Đã gửi: từng email kèm trạng thái mới nhất (trả lời > click > mở > gửi; bounce / lỗi / huỷ nhận)
@@ -607,7 +607,7 @@ A.get('/messages/:id', wrap((req, res) => {
     const contact = m.contact_id ? q.get(`SELECT * FROM contacts WHERE id=?`, m.contact_id) : null;
     const step = c && JSON.parse(c.steps)[m.step || 0];
     if (step && contact) {
-      const msg = buildMessage({ subject: step.subject || '', body: step.body, contact, token: m.token,
+      const msg = buildMessage({ subject: step.subject || '', preview: step.preview, body: step.body, contact, token: m.token,
         design: !m.step && c.design ? JSON.parse(c.design) : null });
       ({ html, text } = msg); rebuilt = true;
     }

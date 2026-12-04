@@ -217,6 +217,7 @@ async function sendStep(job, from) {
   const subjectTpl = step.subject?.trim() ? step.subject : followUp ? `Re: ${steps[0].subject}` : steps[0].subject;
   const msg = buildMessage({
     subject: subjectTpl,
+    preview: step.preview,
     body: step.body,
     contact,
     token,

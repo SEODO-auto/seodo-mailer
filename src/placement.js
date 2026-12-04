@@ -42,7 +42,7 @@ export async function runPlacementTest(campaignId, stepIndex = 0, contact = null
     const token = newToken();
     // Dùng dữ liệu (kể cả phần AI viết) của 1 người nhận thật để email thử giống email gửi thật
     const sample = { ...(contact || { name: 'Anh Minh', company: 'Công ty ABC' }), email: s.email };
-    const msg = buildMessage({ subject: step.subject || steps[0].subject, body: step.body, contact: sample, token, trackOpens: !!c.track_opens, trackClicks: !!c.track_clicks, design: stepIndex === 0 && c.design ? JSON.parse(c.design) : null });
+    const msg = buildMessage({ subject: step.subject || steps[0].subject, preview: step.preview, body: step.body, contact: sample, token, trackOpens: !!c.track_opens, trackClicks: !!c.track_clicks, design: stepIndex === 0 && c.design ? JSON.parse(c.design) : null });
     let result = 'pending', detail = null;
     try {
       await sendRaw({ to: s.email, ...msg, token });

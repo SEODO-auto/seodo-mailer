@@ -106,7 +106,7 @@ export function addUtm(url, utm) {
   return u.toString();
 }
 
-export function buildMessage({ subject, body, contact, token, trackOpens = true, trackClicks = true, design = null, from = null, utm = null }) {
+export function buildMessage({ subject, body, contact, token, trackOpens = true, trackClicks = true, design = null, from = null, utm = null, preview = '' }) {
   const fromEmail = from?.email || config.from.email;
   const track = config.trackingReachable;
   const unsubUrl = `${config.publicUrl}/u/${token}`;
@@ -122,6 +122,8 @@ export function buildMessage({ subject, body, contact, token, trackOpens = true,
   const unsubHeader = design?.unsub_header !== false;
   const unsubLink = design?.unsub_link !== false;
 
+  // Preview Text: dòng chữ xám hộp thư hiện cạnh tiêu đề (đặt riêng cho từng email, có thể dùng biến)
+  const previewText = render(preview || '', contact).replace(/\s+/g, ' ').trim().slice(0, 200);
   let html;
   let text = isHtml ? htmlToText(bodyR) : plainBody.trim();
   if (design?.layout && design.layout !== 'plain' && !isHtml) {
@@ -137,7 +139,7 @@ export function buildMessage({ subject, body, contact, token, trackOpens = true,
     };
     const { body: main, sign } = splitSignature(bodyR);
     // Dòng xem trước lấy đoạn mở đầu AI viết, chỉ khi mẫu có dùng phần AI viết (mẫu khác thì để trống, tránh lệch nội dung)
-    const preheader = /\{\{\s*(opener|greeting|ai_subject|prompts|ai_finding)\b/.test(body) ? render(contact.opener || '', contact).slice(0, 110) : '';
+    const preheader = previewText || (/\{\{\s*(opener|greeting|ai_subject|prompts|ai_finding)\b/.test(body) ? render(contact.opener || '', contact).slice(0, 110) : '');
     html = brandEmail({ d, bodyText: main, sign, unsubUrl: unsubLink ? unsubUrl : null, footer, pixel, preheader });
     const extra = designText(d);
     if (extra) text = `${splitSignature(plainBody).body.trim()}\n\n${extra}\n\n${(splitSignature(plainBody).sign || []).join('\n')}`.trim();
@@ -180,9 +182,10 @@ export function buildMessage({ subject, body, contact, token, trackOpens = true,
 
   return {
     subject: config.subjectPrefix + render(subject, contact),
+    preview: previewText,
     html: isBrand
       ? html.replace(/<\/body>/i, `${trap}</body>`)
-      : `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#0A0D14">${html}${footerHtml}${trap}${pixel}</div>`,
+      : `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#0A0D14">${previewText ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">${esc(previewText)}${'&#847;&zwnj;&nbsp;'.repeat(60)}</div>` : ''}${html}${footerHtml}${trap}${pixel}</div>`,
     text: text + footerText,
     headers: unsubHeader
       ? {
