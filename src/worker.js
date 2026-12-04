@@ -8,7 +8,8 @@ import { aiEnabled, writeIntro, usesAi, needsAi, startCampaignWriting, aiJobs } 
 import { getLimits, listSenders, findSender, senderDaily, sentBy, pausedUntil, pauseSender } from './senders.js';
 export { getLimits };
 
-const state = { nextAllowedAt: 0, pausedUntil: 0, lastError: null, busy: false };
+// Mỗi hộp thư có nhịp chờ riêng (nextAt: email -> mốc giờ được gửi tiếp); nextAllowedAt chỉ để báo giao diện (mốc sớm nhất)
+const state = { nextAllowedAt: 0, nextAt: new Map(), pausedUntil: 0, lastError: null, busy: false };
 
 const hm = (d) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 const localDate = (d = new Date()) => d.toLocaleDateString('sv-SE'); // YYYY-MM-DD theo múi giờ app
@@ -87,7 +88,7 @@ export function sendStatus() {
     hourly: senders.reduce((a, s) => a + s.hourly, 0),
     senders: senders.length,
     queuedNow: queued,
-    nextAllowedAt: state.nextAllowedAt ? new Date(state.nextAllowedAt).toISOString() : null,
+    nextAllowedAt: (() => { const t = [...state.nextAt.values()].filter((v) => v > Date.now()); return t.length ? new Date(Math.min(...t)).toISOString() : null; })(),
     // Chỉ báo tạm dừng khi mọi hộp thư đều đang nghỉ
     pausedUntil: senders.every((s) => pausedUntil(s.email) > Date.now()) ? new Date(Math.min(...senders.map((s) => pausedUntil(s.email)))).toISOString() : null,
     lastError: state.lastError,
@@ -104,16 +105,16 @@ export async function tick() {
   if (state.busy) return;
   if (!holdLock('worker')) return; // bản app khác đang giữ việc gửi
   state.busy = true;
+  let again = false;
   try {
     finishCampaigns();
     resumeAiWriting();
     maybeSendDailyReport({ kv, notify, publicUrl: config.publicUrl }).catch((e) => console.error('[report]', e.message));
     const lim = getLimits();
-    if (Date.now() < state.nextAllowedAt) return;
     // Hộp thư còn được gửi: chưa chạm giới hạn ngày/giờ của chính nó và không bị Gmail chặn tạm
     const today = startOfToday(), hourAgo = new Date(Date.now() - 3600e3).toISOString();
     const ready = listSenders()
-      .filter((s) => s.pass && Date.now() >= pausedUntil(s.email) && sentBy(s.email, hourAgo) < s.hourly)
+      .filter((s) => s.pass && Date.now() >= pausedUntil(s.email) && Date.now() >= (state.nextAt.get(s.email) || 0) && sentBy(s.email, hourAgo) < s.hourly)
       .map((s) => ({ ...s, used: sentBy(s.email, today), cap: senderDaily(s) }))
       .filter((s) => s.used < s.cap);
     if (!ready.length) return;
@@ -133,13 +134,19 @@ export async function tick() {
     if (!openCampaigns.length) return;
     // Chia lượt xen kẽ: email nhắc lại (email 2, 3) vẫn đi trước; còn email đầu thì chiến dịch nào hôm nay
     // gửi ít nhất được lượt trước, để một chiến dịch có hàng đợi dài không chiếm hết lượt gửi của các chiến dịch khác
+    // Email nhắc lại chỉ xét khi hộp thư đã gửi email đầu đang sẵn sàng (hoặc hộp đó không còn): hộp khác đang chờ nhịp thì bỏ qua, không chặn cả vòng gửi
+    const primary = config.from.email.toLowerCase();
+    const activeEmails = listSenders().map((s) => s.email);
+    const inList = (arr) => (arr.length ? arr.map(() => '?').join(',') : "''");
+    const remindOk = `(LOWER(COALESCE(e.sender,?)) IN (${inList(ready.map((s) => s.email))}) OR LOWER(COALESCE(e.sender,?)) NOT IN (${inList(activeEmails)}))`;
+    const remindArgs = [primary, ...ready.map((s) => s.email), primary, ...activeEmails];
     const pick = (ids, stepCond) => q.get(
       `SELECT e.*, c.name AS campaign_name, c.from_name, c.sender_email, c.steps, c.track_opens, c.track_clicks, c.ai_brief, c.design FROM enrollments e
        JOIN campaigns c ON c.id=e.campaign_id JOIN contacts ct ON ct.id=e.contact_id
        WHERE e.status='active' AND c.status='running' AND ct.status='active' AND e.next_at<=? AND ${stepCond}
-         AND c.id IN (${ids.map(() => '?').join(',')})
+         AND c.id IN (${ids.map(() => '?').join(',')})${stepCond === 'e.next_step>0' ? ` AND ${remindOk}` : ''}
        ORDER BY e.next_step DESC, (COALESCE(ct.opener,'')='') , e.next_at, e.id LIMIT 1`,
-      now(), ...ids
+      now(), ...ids, ...(stepCond === 'e.next_step>0' ? remindArgs : [])
     );
     let job = pick(openCampaigns, 'e.next_step>0');
     if (!job) {
@@ -180,11 +187,17 @@ export async function tick() {
       state.lastError = { at: now(), text: err.message };
       return;
     }
-    state.nextAllowedAt = Date.now() + rand(lim.minDelay, lim.maxDelay) * 1000;
+    // Nhịp chờ riêng của hộp vừa gửi; các hộp khác vẫn gửi tiếp được ngay
+    state.nextAt.set(from.email, Date.now() + rand(lim.minDelay, lim.maxDelay) * 1000);
+    again = true;
   } catch (err) {
     console.error('[worker]', err);
   } finally {
     state.busy = false;
+    // Đặt đúng một hẹn giờ: vừa gửi xong thì xét tiếp sớm (hộp khác có thể đã sẵn sàng), hoặc dậy đúng lúc hộp thư gần nhất hết nhịp chờ, không đợi vòng 10 giây
+    clearTimeout(state.wake);
+    const waits = [...state.nextAt.values()].filter((v) => v > Date.now());
+    if (again || waits.length) state.wake = setTimeout(tick, again ? 1000 : Math.max(500, Math.min(...waits) - Date.now() + 50));
   }
 }
 

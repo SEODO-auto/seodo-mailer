@@ -55,6 +55,7 @@ LiteSpeed phục vụ thẳng file trong `public/`: trang chính đã gắn `?v=
 - **Chuỗi 3 email**: email 1 (có khung thiết kế) → email 2 sau 3 ngày → email 3 sau 3 ngày. Email 2, 3 để trống tiêu đề nên thành "Re: <tiêu đề email 1>", trả lời trong cùng chuỗi, dạng thư tay. Gửi cho cả khách đã mở và chưa mở. Dừng khi khách trả lời, bounce, huỷ nhận.
 - **Thứ tự gửi**: email nhắc (bước 2, 3) luôn trước. Email 1 chia lượt xen kẽ: chiến dịch nào hôm đó gửi ít nhất được lượt trước.
 - **Giới hạn hộp thư**: 500 email/ngày, 40/giờ, cách nhau 45 đến 100 giây, khung 07:00 đến 22:00 mọi ngày. Trần riêng mỗi chiến dịch: #1, #2 Enterprise 20/ngày; các chiến dịch khác không trần riêng.
+- **Nhịp gửi theo từng hộp thư** (V46): mỗi hộp có nhịp chờ riêng (khoảng cách tối thiểu/tối đa ở Cài đặt) thay vì một nhịp chung cho cả hệ thống, nên tốc độ tăng theo số hộp. Hộp nào chờ nhịp thì bỏ qua, hộp khác vẫn gửi; email nhắc lại mà hộp đã gửi email đầu đang chờ thì bỏ qua việc đó, không chặn cả vòng gửi. Mới code xong, chưa deploy.
 - **Mở và click**: loại bot (mở dưới 20 giây, UA quét bảo mật, trùng trong 60 giây, gần lượt bẫy 5 phút, click trong 120 giây khi chưa mở thật). Chỉ số mở chỉ tham khảo; phản hồi là chỉ số đáng tin nhất.
 - **Báo cáo ngày**: tab "Báo cáo ngày" (mặc định 7 ngày, chọn khoảng từ–đến, tải CSV); email báo cáo lúc 22:05 tới `NOTIFY_EMAIL`.
 - **Danh sách "Đã phản hồi"**: Danh bạ › lọc trạng thái. Muốn gửi lại một người thì chọn "Dùng lại".
