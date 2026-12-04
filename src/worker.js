@@ -97,6 +97,9 @@ export function sendStatus() {
 
 const rand = (a, b) => a + Math.random() * (b - a);
 
+// Các hộp thư chiến dịch được chọn (trống = chia đều mọi hộp)
+const campaignSenders = (c) => String(c.sender_email || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
+
 export async function tick() {
   if (state.busy) return;
   if (!holdLock('worker')) return; // bản app khác đang giữ việc gửi
@@ -120,7 +123,7 @@ export async function tick() {
     const openCampaigns = q.all(`SELECT id, schedule, sender_email FROM campaigns WHERE status='running'`)
       .filter((c) => {
         // Chiến dịch chọn hộp thư riêng thì chỉ gửi khi hộp đó còn lượt
-        if (c.sender_email && !readyEmails.has(c.sender_email.toLowerCase())) return false;
+        if (c.sender_email && !campaignSenders(c).some((e) => readyEmails.has(e))) return false;
         const sch = scheduleOf(c.schedule);
         const daily = dailyFor(sch);
         // Rải đều trong ngày: chưa tới lượt kế tiếp của chiến dịch thì chờ
@@ -148,12 +151,16 @@ export async function tick() {
     // email đầu chia cho hộp còn nhiều chỗ nhất trong ngày
     let from;
     if (job.next_step > 0) {
-      const want = (job.sender || job.sender_email || config.from.email).toLowerCase();
+      const mine = campaignSenders(job);
+      const want = (job.sender || mine[0] || config.from.email).toLowerCase();
       from = ready.find((s) => s.email === want);
       if (!from && findSender(want)) return; // hộp đó hôm nay hết lượt, chờ
-      from = from || ready[0];
+      from = from || (mine.length ? ready.find((s) => mine.includes(s.email)) : ready[0]);
+      if (!from) return;
     } else if (job.sender_email) {
-      from = ready.find((s) => s.email === job.sender_email.toLowerCase());
+      // Chiến dịch chọn nhiều hộp: chia cho hộp còn nhiều chỗ nhất trong số đã chọn
+      const mine = campaignSenders(job);
+      from = ready.filter((s) => mine.includes(s.email)).sort((a, b) => a.used / a.cap - b.used / b.cap)[0];
       if (!from) return;
     } else {
       from = ready.sort((a, b) => a.used / a.cap - b.used / b.cap)[0];

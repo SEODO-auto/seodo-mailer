@@ -223,7 +223,7 @@ async function renderCampaigns() {
       </p>
       <p class="small" style="margin:6px 0 0">Người nhận: ${fmt(c.counts.total)} · đang trong chuỗi ${fmt(c.counts.active)} · đã xong ${fmt(c.counts.finished)} ·
         <b>đã trả lời ${fmt(c.counts.replied)}</b> · dừng (bounce/huỷ/lỗi) ${fmt(c.counts.stopped)}</p>
-      <p class="small" style="margin:6px 0 0">Người gửi: <b>${esc(c.from_name || 'tên chung của hộp thư')}</b> · Hộp thư: <b>${esc(c.sender_email || 'chia đều các hộp thư')}</b></p>
+      <p class="small" style="margin:6px 0 0">Người gửi: <b>${esc(c.from_name || 'tên chung của hộp thư')}</b> · Hộp thư: <b>${esc((c.sender_email || '').split(',').join(', ') || 'chia đều các hộp thư')}</b></p>
       <p class="small" style="margin:6px 0 0">Lịch gửi: <b>${esc(scheduleText(c.schedule))}</b>${c.remaining ? ` <span class="muted">· ${esc(estimateFinish(c.schedule, c.remaining, lim))}</span>` : ''}</p>
       <div class="row" style="margin-top:6px">${aiInfo(c)}</div>
       <div class="row" style="margin-top:6px">${checkInfo(c)}</div>
@@ -393,8 +393,8 @@ function editCampaign(c, tplKey) {
       <p class="small" id="scEst" style="margin:6px 0 0"></p>
     </div>
     <label class="f">Hộp thư gửi</label>
-    <select id="cSender"><option value="">Chia đều cho các hộp thư đang bật</option></select>
-    <p class="small muted" style="margin:4px 0 0">Chọn một hộp thì chiến dịch này chỉ gửi từ hộp đó, theo giới hạn ngày và giờ của hộp.</p>
+    <div class="row" id="cSender"><span class="small muted">Đang tải hộp thư…</span></div>
+    <p class="small muted" style="margin:4px 0 0">Tick một hoặc nhiều hộp: chiến dịch chỉ gửi từ các hộp đã tick, chia cho hộp còn nhiều chỗ nhất, theo giới hạn ngày và giờ của từng hộp. Không tick hộp nào thì chia đều cho mọi hộp đang bật.</p>
     <div class="row" style="margin-top:8px"><span class="sp"></span>
       <label class="small"><input type="checkbox" id="tOpen" ${c?.track_opens === 0 ? '' : 'checked'}> Đo lượt mở</label>
       <label class="small"><input type="checkbox" id="tClick" ${c?.track_clicks === 0 ? '' : 'checked'}> Đo click</label></div>
@@ -448,9 +448,10 @@ function editCampaign(c, tplKey) {
   // Lịch gửi
   const s0 = c?.schedule || DEFAULT_SCHEDULE();
   api('/settings/senders').then((list) => {
-    const sel = $('#cSender', m); if (!sel) return;
-    list.filter((s) => s.active).forEach((s) => sel.append(new Option(`${s.name || ''} · ${s.email}`, s.email)));
-    sel.value = c?.sender_email || '';
+    const box = $('#cSender', m); if (!box) return;
+    const chosen = String(c?.sender_email || '').split(',').filter(Boolean);
+    box.innerHTML = list.filter((s) => s.active).map((s) =>
+      `<label class="small"><input type="checkbox" class="cSenderOne" value="${esc(s.email)}" ${chosen.includes(s.email) ? 'checked' : ''}> ${esc(s.name || '')} · ${esc(s.email)}</label>`).join('') || '<span class="small muted">Chưa có hộp thư</span>';
   }).catch(() => {});
   $('#scDate', m).value = s0.start_date || today(); $('#scStart', m).value = s0.start; $('#scEnd', m).value = s0.end; $('#scDaily', m).value = s0.daily; $('#scRamp', m).value = (s0.ramp || []).join(', ');
   m.querySelectorAll('.scDay').forEach((x) => (x.checked = s0.days.includes(Number(x.value))));
@@ -510,7 +511,7 @@ function editCampaign(c, tplKey) {
     });
   });
   $('#save', m).onclick = run(async () => {
-    const body = { name: $('#cName', m).value, steps: collect(), ai_brief: $('#brief', m).value, design: collectDesign(), schedule: collectSchedule(), track_opens: $('#tOpen', m).checked, track_clicks: $('#tClick', m).checked, sender_email: $('#cSender', m).value };
+    const body = { name: $('#cName', m).value, steps: collect(), ai_brief: $('#brief', m).value, design: collectDesign(), schedule: collectSchedule(), track_opens: $('#tOpen', m).checked, track_clicks: $('#tClick', m).checked, sender_email: [...m.querySelectorAll('.cSenderOne:checked')].map((x) => x.value) };
     if (c) await api(`/campaigns/${c.id}`, { method: 'PUT', body });
     else await api('/campaigns', { body });
     m.remove();

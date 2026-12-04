@@ -408,11 +408,12 @@ const validSchedule = (s) => {
 };
 
 // Hộp thư gửi riêng của chiến dịch: rỗng hoặc phải là hộp đang bật
+// Nhận một hộp hoặc nhiều hộp (mảng hay chuỗi cách nhau bằng dấu phẩy); lưu thành chuỗi các email cách nhau dấu phẩy
 function validSender(v) {
-  const e = String(v || '').trim().toLowerCase();
-  if (!e) return null;
-  if (!findSender(e)) throw new Error('Hộp thư này không có hoặc đang tắt');
-  return e;
+  const list = [...new Set((Array.isArray(v) ? v : String(v || '').split(',')).map((x) => String(x).trim().toLowerCase()).filter(Boolean))];
+  if (!list.length) return null;
+  for (const e of list) if (!findSender(e)) throw new Error(`Hộp thư ${e} không có hoặc đang tắt`);
+  return list.join(',');
 }
 
 A.get('/campaigns', wrap((req, res) => {
